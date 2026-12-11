@@ -20,7 +20,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if ($this->app->environment('production') || str_starts_with((string) config('app.url'), 'https://')) {
+        if (
+            $this->app->environment('production')
+            || str_starts_with((string) config('app.url'), 'https://')
+            || isset($_SERVER['RAILWAY_ENVIRONMENT'])
+            || str_ends_with((string) request()->getHost(), '.railway.app')
+        ) {
             URL::forceScheme('https');
         }
     }
